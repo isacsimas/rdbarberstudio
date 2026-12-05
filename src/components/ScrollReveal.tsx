@@ -85,27 +85,23 @@ export const Reveal: React.FC<RevealProps> = ({
 
   if (variant === 'curtain') {
     return (
-      <motion.div
-        ref={ref}
-        initial={{
-          opacity: 0,
-          scale: 1.045,
-          clipPath: 'inset(10% 0% 0% 0%)',
-        }}
-        animate={
-          isVisible
-            ? { opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }
-            : { opacity: 0, scale: 1.045, clipPath: 'inset(10% 0% 0% 0%)' }
-        }
-        transition={{
-          duration: effectiveDuration,
-          delay: effectiveDelay,
-          ease: EDITORIAL_EASE,
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
+      <div ref={ref} className={`overflow-hidden ${className}`}>
+        <motion.div
+          initial={{ opacity: 0, scale: 1.04, y: 18 }}
+          animate={
+            isVisible
+              ? { opacity: 1, scale: 1, y: 0 }
+              : { opacity: 0, scale: 1.04, y: 18 }
+          }
+          transition={{
+            duration: effectiveDuration,
+            delay: effectiveDelay,
+            ease: EDITORIAL_EASE,
+          }}
+        >
+          {children}
+        </motion.div>
+      </div>
     );
   }
 

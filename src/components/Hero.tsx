@@ -190,7 +190,7 @@ const MobileHeroParallax: React.FC<{
     <section
       ref={heroRef}
       id="inicio"
-      className="relative min-h-[68svh] flex flex-col justify-between pt-20 pb-3 bg-[#06070a] overflow-hidden"
+      className="relative min-h-[88svh] flex flex-col justify-between pt-20 pb-5 bg-[#06070a] overflow-hidden"
     >
       <motion.div
         style={{ y: bgY }}
@@ -265,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   return (
     <section
       id="inicio"
-      className="relative min-h-[68svh] sm:min-h-[72vh] lg:min-h-[76vh] lg:max-h-[740px] flex flex-col justify-between pt-20 sm:pt-24 pb-3 sm:pb-6 bg-[#06070a] overflow-hidden"
+      className="relative min-h-[88svh] sm:min-h-[72vh] lg:min-h-[76vh] lg:max-h-[740px] flex flex-col justify-between pt-20 sm:pt-24 pb-5 sm:pb-6 bg-[#06070a] overflow-hidden"
     >
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img

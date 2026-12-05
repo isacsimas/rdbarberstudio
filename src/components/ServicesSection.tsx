@@ -40,7 +40,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             </Reveal>
 
             {BARBER_CONFIG.services.map((service: ServiceItem, index: number) => (
-              <Reveal key={service.id} direction="up" delay={45 + index * 45} distance={12}>
+              <Reveal key={service.id} direction="up" delay={Math.min(index, 2) * 40} distance={14}>
                 <button
                   type="button"
                   onClick={() => onSelectService(service.id)}

@@ -50,9 +50,9 @@ export const AboutSection: React.FC = () => {
                     <img
                       src={BARBER_CONFIG.media.about}
                       alt="RD Barber Studio"
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
-                      className="w-full aspect-square object-contain select-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
+                      className="w-full aspect-square object-contain select-none transform-gpu transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
                       referrerPolicy="no-referrer"
                     />
                   </ScrollParallaxFrame>

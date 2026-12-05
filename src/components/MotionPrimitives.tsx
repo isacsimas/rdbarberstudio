@@ -55,7 +55,7 @@ function getSharedObserver(): IntersectionObserver | null {
           }
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px 120px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -36px 0px' }
     );
   }
   return sharedObserver;
