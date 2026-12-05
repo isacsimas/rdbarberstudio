@@ -1,0 +1,8 @@
+{
+  "name": "Remix Nobre Barber Premium Showcase",
+  "description": "Site institucional de alto padrão para barbearias, focado em sofisticação, precisão e experiência de luxo para clientes exigentes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

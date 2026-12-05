@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-royal-300: #93c5fd;
+  --color-royal-400: #60a5fa;
+  --color-royal-500: #2563eb;
+  --color-royal-600: #1d4ed8;
+  --color-royal-700: #1e3a8a;
+
+  --color-chrome-200: #e2e8f0;
+  --color-chrome-300: #cbd5e1;
+  --color-chrome-400: #94a3b8;
+
+  --color-dark-bg: #06070a;
+  --color-dark-surface: #0a0c12;
+  --color-dark-elevated: #0f131d;
+  --color-dark-border: rgba(203, 213, 225, 0.11);
+}
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #06070a;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  a, button, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+    line-height: 0.96;
+  }
+}
+
+/* Custom subtle metallic scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2433;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Chrome-metallic & royal-blue subtle hairline divider */
+.chrome-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 0%,
+    rgba(203, 213, 225, 0.24) 28%,
+    rgba(59, 130, 246, 0.48) 50%,
+    rgba(203, 213, 225, 0.24) 72%,
+    rgba(148, 163, 184, 0.08) 100%
+  );
+}
+
+/* Animated GPU-composited underline on navigation links */
+.hover-royal-line {
+  position: relative;
+}
+.hover-royal-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.45);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-editorial), opacity 0.28s ease;
+  opacity: 0.9;
+}
+.hover-royal-line[data-active="true"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Discrete rectangular outline button with metallic chrome border & blue illumination */
+.btn-outline-chrome {
+  transition:
+    color 0.25s var(--ease-editorial),
+    border-color 0.25s var(--ease-editorial),
+    box-shadow 0.25s var(--ease-editorial),
+    background-color 0.25s var(--ease-editorial),
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-editorial);
+}
+.btn-outline-chrome:active {
+  opacity: 0.85;
+  transform: scale(0.988);
+}
+
+/* Discrete rectangular primary royal-metallic button */
+.btn-primary-royal {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #1e40af 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(191, 219, 254, 0.28),
+    0 8px 24px -8px rgba(37, 99, 235, 0.45);
+  transition:
+    filter 0.25s var(--ease-editorial),
+    box-shadow 0.25s var(--ease-editorial),
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-editorial);
+}
+.btn-primary-royal:active {
+  opacity: 0.9;
+  transform: scale(0.988);
+}
+
+/* Restrict hover states to pointer devices so touch taps never stick */
+@media (hover: hover) {
+  .hover-royal-line:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .btn-outline-chrome:hover {
+    color: #93c5fd;
+    border-color: rgba(59, 130, 246, 0.65);
+    background-color: rgba(29, 78, 216, 0.08);
+    box-shadow: 0 0 18px -6px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary-royal:hover {
+    filter: brightness(1.1);
+    box-shadow:
+      inset 0 1px 0 rgba(219, 234, 254, 0.38),
+      0 10px 28px -6px rgba(37, 99, 235, 0.58);
+  }
+}
+
+/* Hero entrance & ambient motion */
+@keyframes heroMediaFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes heroArrowFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.header-enter {
+  animation: headerEnter 0.65s var(--ease-editorial) both;
+}
+
+.hero-media-enter {
+  animation: heroMediaFade 0.9s var(--ease-editorial) both;
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-arrow-float {
+  animation: heroArrowFloat 2.6s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .hero-ken-burns {
+    animation-duration: 30s;
+  }
+}
+
+@keyframes menuLinkIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.menu-link-enter {
+  animation: menuLinkIn 0.34s var(--ease-editorial) both;
+}
+
+/* Subtle modal transitions */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropIn 0.24s var(--ease-editorial) both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelIn 0.34s var(--ease-editorial) both;
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .header-enter,
+  .hero-media-enter,
+  .hero-ken-burns,
+  .hero-arrow-float,
+  .menu-link-enter,
+  .modal-backdrop-enter,
+  .modal-panel-enter {
+    animation: none !important;
+  }
+
+  .hover-royal-line::after,
+  .btn-outline-chrome,
+  .btn-primary-royal {
+    transition-duration: 0.01ms !important;
+  }
+}
