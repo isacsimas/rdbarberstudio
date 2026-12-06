@@ -123,9 +123,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
       const headerOffset = window.innerWidth < 640 ? 56 : 72;
       const elementPosition = target.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - headerOffset;
-      window.scrollTo({
-        top: Math.max(offsetPosition, 0),
-        behavior: 'smooth',
+      requestAnimationFrame(() => {
+        window.scrollTo({
+          top: Math.max(offsetPosition, 0),
+          behavior: 'smooth',
+        });
       });
     }
   };

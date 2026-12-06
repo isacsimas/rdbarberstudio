@@ -43,11 +43,11 @@ export const BARBER_CONFIG = {
       city: 'Salvador',
       state: 'BA',
       cep: '40000-000',
-      reference: 'Atendimento com horário marcado',
     },
     hours: [
       { days: 'TERÇA A DOMINGO', time: '09:00 — 19:30', isOpen: true },
       { days: 'SEGUNDA-FEIRA', time: 'FECHADO', isOpen: false },
+      { days: 'AGENDAMENTOS', time: 'Sextas e Sábados', isOpen: true },
     ],
   },
 

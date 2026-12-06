@@ -79,15 +79,15 @@ const HeroFooterBar: React.FC<{
     ) : (
       <Reveal immediate variant="line" delay={600} duration={780} className="h-px chrome-hairline w-full" />
     )}
-    <div className="pt-3.5 sm:pt-5 flex items-center justify-between text-[11px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-slate-400 gap-3">
-      <span className="truncate sm:whitespace-normal tabular-nums">
+    <div className="pt-3.5 sm:pt-5 flex items-center justify-between text-[10.5px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.14em] uppercase text-slate-400 gap-2 sm:gap-3">
+      <span className="whitespace-nowrap tabular-nums">
         <span className="sm:hidden">Ter a Dom · 09:00 — 19:30</span>
         <span className="hidden sm:inline">{BARBER_CONFIG.contact.address.street} · Ter a Dom, 09:00 — 19:30</span>
       </span>
       <a
         href="#servicos"
         onClick={scrollToServices}
-        className="group inline-flex items-center gap-1.5 hover:text-[#60a5fa] transition-colors duration-300 shrink-0 ml-auto min-h-[44px] sm:min-h-0 py-1 whitespace-nowrap"
+        className="group inline-flex items-center gap-1 sm:gap-1.5 hover:text-[#60a5fa] transition-colors duration-300 shrink-0 ml-auto min-h-[44px] sm:min-h-0 py-1 whitespace-nowrap"
       >
         <span>Explorar serviços</span>
         {reducedMotion ? (
@@ -124,7 +124,7 @@ const DesktopHeroParallax: React.FC<{
     mass: 0.2,
   });
 
-  const bgY = useTransform(smoothScroll, [0, 1], [0, 95]);
+  const bgY = useTransform(smoothScroll, [0, 1], [0, 88]);
   const bgOpacity = useTransform(smoothScroll, [0, 1], [1, 0.45]);
   const contentY = useTransform(smoothScroll, [0, 1], [0, -34]);
   const contentOpacity = useTransform(smoothScroll, [0, 0.78, 1], [1, 0.9, 0.15]);
@@ -137,7 +137,7 @@ const DesktopHeroParallax: React.FC<{
     >
       <motion.div
         style={{ y: bgY, opacity: bgOpacity }}
-        className="absolute inset-0 z-0 hero-media-enter overflow-hidden transform-gpu"
+        className="absolute -top-24 inset-x-0 bottom-0 z-0 hero-media-enter overflow-hidden transform-gpu"
       >
         <img
           src={BARBER_CONFIG.media.hero}
@@ -182,7 +182,7 @@ const MobileHeroParallax: React.FC<{
     offset: ['start start', 'end start'],
   });
 
-  // No mobile anima apenas translate3d (y) sem alterar opacity sobre imagem com filter CSS, evitando re-rasterização e travamentos no scroll
+  // No mobile anima apenas translate3d (y) com folga superior (-top-14) para não expor faixa vazia nem causar repinturas
   const bgY = useTransform(scrollYProgress, [0, 1], [0, 44]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -18]);
 
@@ -194,7 +194,7 @@ const MobileHeroParallax: React.FC<{
     >
       <motion.div
         style={{ y: bgY }}
-        className="absolute inset-0 z-0 hero-media-enter overflow-hidden transform-gpu"
+        className="absolute -top-14 inset-x-0 bottom-0 z-0 hero-media-enter overflow-hidden transform-gpu"
       >
         <img
           src={BARBER_CONFIG.media.hero}

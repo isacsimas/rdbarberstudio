@@ -38,9 +38,6 @@ export const LocationHoursSection: React.FC = () => {
                 <p className="text-sm text-slate-400">
                   {BARBER_CONFIG.contact.address.district} — {BARBER_CONFIG.contact.address.city} / {BARBER_CONFIG.contact.address.state}
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
-                  {BARBER_CONFIG.contact.address.reference}
-                </p>
               </div>
             </Reveal>
 
@@ -65,7 +62,7 @@ export const LocationHoursSection: React.FC = () => {
                         {schedule.days}
                       </span>
                       <span
-                        className={`text-sm tracking-[0.08em] font-heading tabular-nums shrink-0 transition-colors duration-300 ${
+                        className={`text-sm tracking-[0.08em] font-heading tabular-nums whitespace-nowrap shrink-0 transition-colors duration-300 ${
                           schedule.isOpen ? 'text-[#f8fafc] group-hover:text-[#60a5fa]' : 'text-slate-500'
                         }`}
                       >
